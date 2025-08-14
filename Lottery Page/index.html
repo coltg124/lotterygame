@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/normalize.css" type="text/css">
+    <link rel="stylesheet"  href="styles/main.css" type="text/css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <title>Gunter,Colt Lottery Game</title>
+    <script type="text/javascript">
+        var inputnums = [];
+        var Randomnums = [];
+        var Winningnums = [];
+        function Lottery(num1,num2,num3,num4,num5,num6) {
+            inputnums = [num1,num2,num3,num4,num5,num6]
+            let NumofMatches = 0;
+            let AmountWon = 0;
+            for (let i = 0; i < 6; ++i) {
+                if (inputnums[i] == '') {
+                    alert("Please fill in the box at " + (i + 1));
+                    return 0;
+                }
+                else if (inputnums[i] < 1 || inputnums[i] > 40){
+                    alert("Number " + (i + 1) + " is not between 1-40.");
+                    return 0;
+                }
+            }
+        
+            for (let i = 0; i < inputnums.length; ++i) {
+                for (let j = 0; j < inputnums.length; ++j) {
+                    if (i == j) {
+                        continue;
+                    }
+                    else if (inputnums[i] == inputnums[j]) {
+                        alert("You must enter all different number.");
+                        document.location.reload();
+                        return 0;
+                    }
+                }
+            }
+
+            for (let i = 0; i < 6; ++i) {
+                Randomnums.push(Math.floor(Math.random() * 40 + 1));
+                for (let j = 0; j < 6; ++j) {
+                    if (i == j) {
+                        continue;
+                    }
+                    else if (Randomnums[i] == Randomnums[j]) {
+                        Randomnums[i] = Math.floor(Math.random() * 40 + 1);
+                        j = -1;
+                    }
+                }
+            }
+
+            for (let i = 0; i < inputnums.length; ++i) {
+                for (let j = 0; j < Randomnums.length; ++j) {
+                    if (inputnums[i] == Randomnums[j]) {
+                        ++NumofMatches;
+                        Winningnums.push(inputnums[i]);
+                    }
+                }
+            }
+            if (NumofMatches == 3) {
+                AmountWon = 5;
+            }
+            else if (NumofMatches == 4) {
+                AmountWon = 50;
+            }
+            else if (NumofMatches == 5) {
+                AmountWon = 100;
+            }
+            else if (NumofMatches == 6) {
+                AmountWon = 100000;
+            }
+            else {
+                AmountWon = 0.00;
+            }
+            AmountWon = Number(AmountWon).toFixed(2);
+
+            document.write("<link rel=stylesheet href=styles/normalize.css type=text/css>");
+            document.write("<link rel=stylesheet  href=styles/main.css type=text/css>");
+            document.write("<link rel=icon href=images/favicon.ico type=image/x-icon>");
+            document.write("Matches: " + NumofMatches + "<br>");
+            document.write("Your Numbers: " + inputnums + "<br>");
+            document.write("Winning Numbers: " + Winningnums + "<br>");
+            document.write("Amount Won: $" + AmountWon.toLocaleString("en-US") + "<br>");
+            document.write('<input type="button" value="Home" onclick="window.location.reload()"/>');
+            
+            
+        }
+    
+
+    </script>
+</head>
+<body>
+    <main>
+        <h1>The Lottery</h1>
+        <h2>Enter six numbers</h2>
+        <label for="num1" hidden>Stuff</label>
+            <input type="number" id="num1" name="num1" required onfocus="this.value=''" placeholder="First Number" autofocus="autofocus">
+        <label for="num2" hidden>Stuff</label>
+            <input type="number" id="num2" name="num2" required onfocus="this.value=''" placeholder="Second Number">
+        <label for="num3" hidden>Stuff</label>
+            <input type="number" id="num3" name="num3" required onfocus="this.value=''" placeholder="Third Number">
+        <label for="num4" hidden>Stuff</label>
+            <input type="number" id="num4" name="num4" required onfocus="this.value=''" placeholder="Fourth Number">
+        <label for="num5" hidden>Stuff</label>
+            <input type="number" id="num5" name="num5" required onfocus="this.value=''" placeholder="Fifth Number">
+        <label for="num6" hidden>Stuff</label>
+            <input type="number" id="num6" name="num6" required onfocus="this.value=''" placeholder="Sixth Number">
+        <label for="lotBut" hidden>Stuff</label>
+            <input type="button" value="Process" id="lotBut" onclick="Lottery(num1.value, num2.value, num3.value, num4.value, num5.value, num6.value)">
+    
+        
+    </main>
+</body>
+</html>
